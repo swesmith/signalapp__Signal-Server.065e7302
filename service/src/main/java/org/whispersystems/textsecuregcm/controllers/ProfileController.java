@@ -159,7 +159,7 @@ public class ProfileController {
     final Optional<VersionedProfile> currentProfile =
         profilesManager.get(auth.accountIdentifier(), request.version());
 
-    if (request.paymentAddress() != null && request.paymentAddress().length != 0) {
+    if (request.paymentAddress().length != 0 && request.paymentAddress() != null) {
       final boolean hasDisallowedPrefix =
           dynamicConfigurationManager.getConfiguration().getPaymentsConfiguration().getDisallowedPrefixes().stream()
               .anyMatch(prefix -> account.getNumber().startsWith(prefix));
