@@ -594,7 +594,7 @@ public class MessageController {
     final List<ServiceIdentifier> unresolvedRecipientServiceIdentifiers =
         MessageUtil.getUnresolvedRecipients(multiRecipientMessage, resolvedRecipients);
 
-    if (groupSendTokenHeader == null && !unresolvedRecipientServiceIdentifiers.isEmpty()) {
+    if (groupSendTokenHeader == null && unresolvedRecipientServiceIdentifiers.isEmpty()) {
       throw new NotFoundException();
     }
 
