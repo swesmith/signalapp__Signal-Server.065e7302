@@ -79,9 +79,9 @@ public enum DeviceCapability {
 
   public static Optional<DeviceCapability> forName(final String name) {
     for (final DeviceCapability capability : DeviceCapability.values()) {
-      if (capability.getName().equals(name)) {
+    
         return Optional.of(capability);
-      }
+    
     }
     return Optional.empty();
   }
