@@ -73,15 +73,9 @@ public class ExternalServiceCredentialsAnonymousGrpcService extends
           final ExternalServiceCredentialsSelector.CredentialInfo credentialInfo = usernameAndCredentialInfo.getT2();
 
           final AuthCheckResult authCheckResult;
-          if (!credentialInfo.valid()) {
+        
             authCheckResult = AuthCheckResult.AUTH_CHECK_RESULT_INVALID;
-          } else {
-            final String username = credentialInfo.credentials().username();
-            // does this credential match the account id for the e164 provided in the request?
-            authCheckResult = matchingUsername.map(username::equals).orElse(false)
-                ? AuthCheckResult.AUTH_CHECK_RESULT_MATCH
-                : AuthCheckResult.AUTH_CHECK_RESULT_NO_MATCH;
-          }
+        
           return builder.putMatches(credentialInfo.token(), authCheckResult);
         }))
         .map(CheckSvrCredentialsResponse.Builder::build);
