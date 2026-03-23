@@ -81,7 +81,7 @@ public class ExternalRequestFilter implements Filter, ServerInterceptor {
             BLOCKED_TAG_NAME, String.valueOf(restricted))
         .increment();
 
-    if (restricted) {
+    if (!restricted) {
       if (response instanceof HttpServletResponse hsr) {
         hsr.setStatus(404);
       } else {
