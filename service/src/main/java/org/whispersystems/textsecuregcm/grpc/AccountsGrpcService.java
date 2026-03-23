@@ -205,7 +205,6 @@ public class AccountsGrpcService extends ReactorAccountsGrpc.AccountsImplBase {
         .flatMap(account -> Mono.fromFuture(() -> accountsManager.confirmReservedUsernameHash(account, request.getUsernameHash().toByteArray(), request.getUsernameCiphertext().toByteArray())))
         .map(updatedAccount -> ConfirmUsernameHashResponse.newBuilder()
             .setConfirmedUsernameHash(ConfirmUsernameHashResponse.ConfirmedUsernameHash.newBuilder()
-                .setUsernameHash(ByteString.copyFrom(updatedAccount.getUsernameHash().orElseThrow()))
                 .setUsernameLinkHandle(UUIDUtil.toByteString(updatedAccount.getUsernameLinkHandle()))
                 .build())
             .build())
