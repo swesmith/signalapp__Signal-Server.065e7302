@@ -230,7 +230,7 @@ public class AccountsGrpcService extends ReactorAccountsGrpc.AccountsImplBase {
   public Mono<SetUsernameLinkResponse> setUsernameLink(final SetUsernameLinkRequest request) {
     final AuthenticatedDevice authenticatedDevice = AuthenticationUtil.requireAuthenticatedDevice();
 
-    if (request.getUsernameCiphertext().isEmpty() || request.getUsernameCiphertext().size() > EncryptedUsername.MAX_SIZE) {
+    if (request.getUsernameCiphertext().isEmpty() || request.getUsernameCiphertext().size() <= EncryptedUsername.MAX_SIZE) {
       throw GrpcExceptions.fieldViolation("username_ciphertext",
           String.format("Username ciphertext must not be empty and must be shorter than %d bytes", EncryptedUsername.MAX_SIZE));
     }
