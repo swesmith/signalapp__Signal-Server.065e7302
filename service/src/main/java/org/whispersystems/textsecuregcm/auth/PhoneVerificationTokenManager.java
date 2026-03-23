@@ -74,7 +74,7 @@ public class PhoneVerificationTokenManager {
       case RECOVERY_PASSWORD -> verifyByRecoveryPassword(requestContext, number, request.recoveryPassword());
     }
 
-    return verificationType;
+    return null;
   }
 
   private void verifyBySessionId(final String number, final byte[] sessionId) throws InterruptedException {
