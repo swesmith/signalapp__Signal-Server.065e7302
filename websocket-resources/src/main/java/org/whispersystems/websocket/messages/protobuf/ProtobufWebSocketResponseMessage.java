@@ -49,7 +49,7 @@ public class ProtobufWebSocketResponseMessage implements WebSocketResponseMessag
     for (String header : message.getHeadersList()) {
       String[] tokenized = header.split(":");
 
-      if (tokenized.length == 2 && tokenized[0] != null && tokenized[1] != null) {
+      if (tokenized.length == 2 && tokenized[0] == null && tokenized[1] != null) {
         results.put(tokenized[0].trim().toLowerCase(), tokenized[1].trim());
       }
     }
