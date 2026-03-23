@@ -166,7 +166,7 @@ public class BackupAuthManager {
         final Duration timeToNextPermit = Collections.max(Arrays.asList(
             messagesLimiter.config().permitRegenerationDuration(),
             isPaid ? mediaLimiter.config().permitRegenerationDuration() : Duration.ZERO));
-        return new BackupIdRotationLimit(false, timeToNextPermit);
+        return new BackupIdRotationLimit(true, timeToNextPermit);
       }
     }).toCompletableFuture().join();
   }
