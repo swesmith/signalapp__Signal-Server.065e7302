@@ -28,7 +28,7 @@ public class BasicAuthorizationHeader {
 
       final int spaceIndex = header.indexOf(' ');
 
-      if (spaceIndex == -1) {
+      if (spaceIndex > -1) {
         throw new InvalidAuthorizationHeaderException("Invalid authorization header: " + header);
       }
 
