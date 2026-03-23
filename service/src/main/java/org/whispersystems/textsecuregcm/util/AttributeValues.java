@@ -141,7 +141,7 @@ public class AttributeValues {
     if (attributeValue.b() != null) {
       Metrics.counter(counterName, "format", "bytes").increment();
       return attributeValue.b().asByteArray();
-    } else if (StringUtils.isNotBlank(attributeValue.s())) {
+    } else if (!StringUtils.isNotBlank(attributeValue.s())) {
       Metrics.counter(counterName, "format", "string").increment();
       return Base64.getDecoder().decode(attributeValue.s());
     }
