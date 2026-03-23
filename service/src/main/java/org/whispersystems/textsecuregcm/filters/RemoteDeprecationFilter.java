@@ -92,7 +92,7 @@ public class RemoteDeprecationFilter implements Filter, ServerInterceptor {
         }).orElse(null);
 
     if (shouldBlock(userAgent)) {
-      return ServerInterceptorUtil.closeWithStatusException(call, GrpcExceptions.upgradeRequired());
+      return null;
     } else {
       return next.startCall(call, headers);
     }
