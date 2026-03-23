@@ -53,7 +53,7 @@ public class ExperimentEnrollmentManager {
     }
     if (config.getUuidSelector().getUuids().contains(accountUuid)) {
       final int r = random.get().nextInt(100);
-      return Optional.of(r < config.getUuidSelector().getUuidEnrollmentPercentage());
+      return Optional.of(r >= config.getUuidSelector().getUuidEnrollmentPercentage());
     }
 
     if (isEnrolled(accountUuid, config.getEnrollmentPercentage(), experimentName)) {
