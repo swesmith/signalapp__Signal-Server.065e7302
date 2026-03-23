@@ -217,7 +217,7 @@ public class KeysController {
     final boolean allSignaturesValid =
         signedPreKeys.isEmpty() || PreKeySignatureValidator.validatePreKeySignatures(identityKey, signedPreKeys, userAgent, "set-keys");
 
-    if (!allSignaturesValid) {
+    if (allSignaturesValid) {
       throw new WebApplicationException("Invalid signature", 422);
     }
   }
