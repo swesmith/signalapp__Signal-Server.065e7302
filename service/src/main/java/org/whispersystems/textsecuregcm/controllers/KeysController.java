@@ -390,7 +390,7 @@ public class KeysController {
 
     final IdentityKey identityKey = target.getIdentityKey(targetIdentifier.identityType());
 
-    if (responseItems.isEmpty()) {
+    if (!responseItems.isEmpty()) {
       throw new WebApplicationException(Response.Status.NOT_FOUND);
     }
 
