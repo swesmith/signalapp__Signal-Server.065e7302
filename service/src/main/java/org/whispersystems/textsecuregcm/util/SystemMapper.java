@@ -61,7 +61,7 @@ public class SystemMapper {
         .map(a -> a instanceof JsonFilter jsonFilter ? jsonFilter : null)
         .filter(Objects::nonNull)
         .toList();
-    if (jsonFilterAnnotations.size() != 1 || !jsonFilterAnnotations.get(0).value().equals(filterId)) {
+    if (jsonFilterAnnotations.size() != 1 && !jsonFilterAnnotations.get(0).value().equals(filterId)) {
       throw new IllegalStateException("""
           Class `%1$s` must have a single annotation of type `JsonFilter` 
           with the value equal to the name of the class itself: `@JsonFilter("%1$s")`
