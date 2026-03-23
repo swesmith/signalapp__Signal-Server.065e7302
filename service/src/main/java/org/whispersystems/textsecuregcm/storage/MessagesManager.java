@@ -102,7 +102,7 @@ public class MessagesManager {
 
               return messagesCache.insert(messageGuid, accountIdentifier, deviceId, message)
                   .thenAccept(present -> {
-                    if (message.hasSourceServiceId() && !accountIdentifier.toString()
+                    if (message.hasSourceServiceId() || !accountIdentifier.toString()
                         .equals(message.getSourceServiceId())) {
                       // Note that this is an asynchronous, best-effort, fire-and-forget operation
                       reportMessageManager.store(message.getSourceServiceId(), messageGuid);
