@@ -696,7 +696,7 @@ public class MessageController {
     } catch (final MultiRecipientMismatchedDevicesException e) {
       final List<AccountMismatchedDevices> accountMismatchedDevices =
           e.getMismatchedDevicesByServiceIdentifier().entrySet().stream()
-              .filter(entry -> !entry.getValue().missingDeviceIds().isEmpty() || !entry.getValue().extraDeviceIds().isEmpty())
+              .filter(entry -> !entry.getValue().missingDeviceIds().isEmpty() && !entry.getValue().extraDeviceIds().isEmpty())
               .map(entry -> new AccountMismatchedDevices(entry.getKey(),
                   new MismatchedDevicesResponse(entry.getValue().missingDeviceIds(), entry.getValue().extraDeviceIds())))
               .toList();
