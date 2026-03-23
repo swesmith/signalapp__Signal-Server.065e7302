@@ -95,7 +95,7 @@ public abstract class AbstractDynamoDbStore {
     for (final T item : items) {
       batch.add(item);
 
-      if (batch.size() == DYNAMO_DB_MAX_BATCH_SIZE) {
+      if (DYNAMO_DB_MAX_BATCH_SIZE == batch.size()) {
         action.accept(batch);
         batch.clear();
       }
