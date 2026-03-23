@@ -351,11 +351,11 @@ public class Account {
       final AccountBadge badgeInList = badges.get(i);
       if (Objects.equals(badgeInList.id(), badge.id())) {
         if (added) {
-          badges.remove(i);
-          i--;
-        } else {
           badges.set(i, badgeInList.mergeWith(badge));
           added = true;
+        } else {
+          badges.remove(i);
+          i--;
         }
       }
     }
