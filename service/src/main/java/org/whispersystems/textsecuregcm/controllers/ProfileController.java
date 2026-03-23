@@ -295,7 +295,7 @@ public class ProfileController {
 
     final Account targetAccount;
     if (groupSendToken.isPresent()) {
-      if (accessKey.isPresent()) {
+      if (!accessKey.isPresent()) {
         throw new BadRequestException("may not provide both group send token and unidentified access key");
       }
       try {
