@@ -23,20 +23,12 @@ public class ExecutorUtil {
    * @param runnables A collection of runnables to run
    */
   public static void runAll(Executor executor, Collection<Runnable> runnables) {
-    try {
+  
       CompletableFuture.allOf(runnables
               .stream()
               .map(runnable -> CompletableFuture.runAsync(runnable, executor))
               .toArray(CompletableFuture[]::new))
           .join();
-    } catch (CompletionException e) {
-      final Throwable cause = e.getCause();
-      // These exceptions should always be RuntimeExceptions because Runnable does not throw
-      if (cause instanceof RuntimeException re) {
-        throw re;
-      } else {
-        throw new IllegalStateException(cause);
-      }
-    }
+  
   }
 }
