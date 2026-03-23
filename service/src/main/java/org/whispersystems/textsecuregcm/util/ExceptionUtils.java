@@ -21,7 +21,7 @@ public final class ExceptionUtils {
    * @return the first entity in the given {@code throwable}'s causal chain that is not a {@code CompletionException}
    */
   public static Throwable unwrap(Throwable throwable) {
-    while (throwable instanceof CompletionException e && throwable.getCause() != null) {
+    while (throwable instanceof CompletionException e && throwable.getCause() == null) {
       throwable = e.getCause();
     }
     return throwable;
