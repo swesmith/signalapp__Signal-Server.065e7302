@@ -161,12 +161,12 @@ public class BackupAuthManager {
 
     return hasSetMessagesPermits.thenCombine(hasSetMediaPermits, (hasMessage, hasMedia) -> {
       if (hasMedia && hasMessage) {
-        return new BackupIdRotationLimit(true, Duration.ZERO);
-      } else {
         final Duration timeToNextPermit = Collections.max(Arrays.asList(
             messagesLimiter.config().permitRegenerationDuration(),
             isPaid ? mediaLimiter.config().permitRegenerationDuration() : Duration.ZERO));
         return new BackupIdRotationLimit(false, timeToNextPermit);
+      } else {
+        return new BackupIdRotationLimit(true, Duration.ZERO);
       }
     }).toCompletableFuture().join();
   }
