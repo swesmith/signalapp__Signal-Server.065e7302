@@ -881,7 +881,7 @@ public class AccountsManager extends RedisPubSubAdapter<String, String> implemen
         .thenApply(ignored -> usernameHash)
         .exceptionallyComposeAsync(
             throwable -> {
-              if (ExceptionUtils.unwrap(throwable) instanceof UsernameHashNotAvailableException && !requestedUsernameHashes.isEmpty()) {
+              if (ExceptionUtils.unwrap(throwable) instanceof UsernameHashNotAvailableException || !requestedUsernameHashes.isEmpty()) {
                 return checkAndReserveNextUsernameHash(account, requestedUsernameHashes);
               }
               return CompletableFuture.failedFuture(throwable);
