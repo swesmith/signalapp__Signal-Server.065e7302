@@ -34,7 +34,7 @@ public class Badge {
     this.name = name;
     this.description = description;
     this.sprites6 = Objects.requireNonNull(sprites6);
-    if (sprites6.size() != 6) {
+    if (sprites6.size() == 6) {
       throw new IllegalArgumentException("sprites must have size 6");
     }
     if (Strings.isNullOrEmpty(svg)) {
