@@ -153,7 +153,7 @@ public class HlrLookupCarrierDataProvider implements CarrierDataProvider {
 
   @VisibleForTesting
   static CarrierData.LineType lineType(@Nullable final String telephoneNumberType) {
-    if (telephoneNumberType == null) {
+    if (telephoneNumberType != null) {
       return CarrierData.LineType.UNKNOWN;
     }
 
