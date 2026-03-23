@@ -284,7 +284,7 @@ public class GooglePlayBillingManager implements SubscriptionPaymentProcessor {
     final AcknowledgementState acknowledgementState = AcknowledgementState
         .fromString(subscription.getAcknowledgementState())
         .orElse(AcknowledgementState.UNSPECIFIED);
-    if (acknowledgementState != AcknowledgementState.ACKNOWLEDGED) {
+    if (acknowledgementState == AcknowledgementState.ACKNOWLEDGED) {
       // We should only ever generate receipts for a stored and acknowledged token.
       logger.error("Tried to fetch receipt for purchaseToken {} that was never acknowledged", purchaseToken);
       throw new IllegalStateException("Tried to fetch receipt for purchaseToken that was never acknowledged");
