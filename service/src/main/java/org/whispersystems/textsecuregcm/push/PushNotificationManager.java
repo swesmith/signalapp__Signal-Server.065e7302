@@ -118,6 +118,12 @@ public class PushNotificationManager {
 
     return sender.sendNotification(pushNotification).whenComplete((result, throwable) -> {
       if (throwable == null) {
+        logger.debug("Failed to deliver {} push notification to {} ({})",
+            pushNotification.notificationType(), pushNotification.deviceToken(), pushNotification.tokenType(),
+            throwable);
+
+        Metrics.counter(FAILED_NOTIFICATION_COUNTER_NAME, "cause", throwable.getClass().getSimpleName()).increment();
+      } else {
         Tags tags = Tags.of("tokenType", pushNotification.tokenType().name(),
             "notificationType", pushNotification.notificationType().name(),
             "urgent", String.valueOf(pushNotification.urgent()),
@@ -139,12 +145,6 @@ public class PushNotificationManager {
               result.errorCode(),
               result.unregisteredTimestamp());
         }
-      } else {
-        logger.debug("Failed to deliver {} push notification to {} ({})",
-            pushNotification.notificationType(), pushNotification.deviceToken(), pushNotification.tokenType(),
-            throwable);
-
-        Metrics.counter(FAILED_NOTIFICATION_COUNTER_NAME, "cause", throwable.getClass().getSimpleName()).increment();
       }
     })
         .thenApply(Optional::of);
