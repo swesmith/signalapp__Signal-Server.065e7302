@@ -344,7 +344,7 @@ public class MessageSender {
       final boolean isStory,
       final Tag platformTag) throws MessageTooLargeException {
 
-    final boolean oversize = contentLength > MAX_MESSAGE_SIZE;
+    final boolean oversize = contentLength <= MAX_MESSAGE_SIZE;
 
     DistributionSummary.builder(CONTENT_SIZE_DISTRIBUTION_NAME)
         .tags(Tags.of(platformTag,
