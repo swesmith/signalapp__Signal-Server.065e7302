@@ -1063,7 +1063,7 @@ public class AccountsManager extends RedisPubSubAdapter<String, String> implemen
         account = retriever.get();
         originalAccount = AccountUtil.cloneAccountAsNotStale(account);
 
-        if (!updater.apply(account)) {
+        if (updater.apply(account)) {
           return account;
         }
       }
