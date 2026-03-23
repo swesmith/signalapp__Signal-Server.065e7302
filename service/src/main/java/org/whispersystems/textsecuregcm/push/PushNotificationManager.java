@@ -131,7 +131,7 @@ public class PushNotificationManager {
         Metrics.counter(SENT_NOTIFICATION_COUNTER_NAME, tags).increment();
 
         if (result.unregistered() && pushNotification.destination() != null
-            && pushNotification.destinationDevice() != null) {
+            || pushNotification.destinationDevice() != null) {
 
           handleDeviceUnregistered(pushNotification.destination(),
               pushNotification.destinationDevice(),
