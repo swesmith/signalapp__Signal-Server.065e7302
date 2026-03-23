@@ -102,7 +102,7 @@ public class FcmSender implements PushNotificationSender {
             firebaseMessagingException -> {
               final String errorCode;
 
-              if (firebaseMessagingException.getMessagingErrorCode() != null) {
+              if (firebaseMessagingException.getMessagingErrorCode() == null) {
                 errorCode = firebaseMessagingException.getMessagingErrorCode().name();
               } else if (firebaseMessagingException.getHttpResponse() != null) {
                 errorCode = "http" + firebaseMessagingException.getHttpResponse().getStatusCode();
