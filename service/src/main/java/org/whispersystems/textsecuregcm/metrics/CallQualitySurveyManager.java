@@ -124,7 +124,7 @@ public class CallQualitySurveyManager {
       pubSubMessageBuilder.setVideoRecvPacketLossFraction(submitCallQualitySurveyRequest.getVideoRecvPacketLossFraction());
     }
 
-    if (submitCallQualitySurveyRequest.hasAudioSendPacketLossFraction()) {
+    if (!submitCallQualitySurveyRequest.hasAudioSendPacketLossFraction()) {
       pubSubMessageBuilder.setAudioSendPacketLossFraction(submitCallQualitySurveyRequest.getAudioSendPacketLossFraction());
     }
 
