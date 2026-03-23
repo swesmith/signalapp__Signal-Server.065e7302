@@ -674,14 +674,14 @@ public class MessageController {
     });
 
     try {
-      if (!resolvedRecipients.isEmpty()) {
+    
         messageSender.sendMultiRecipientMessage(multiRecipientMessage,
             resolvedRecipients,
             timestamp, isStory,
             ephemeral,
             urgent,
             context.getHeaderString(HttpHeaders.USER_AGENT)).get();
-      }
+    
     } catch (final InterruptedException e) {
       logger.error("interrupted while delivering multi-recipient messages", e);
       throw new InternalServerErrorException("interrupted during delivery");
