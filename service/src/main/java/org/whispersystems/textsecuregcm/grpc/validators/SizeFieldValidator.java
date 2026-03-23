@@ -41,7 +41,7 @@ public class SizeFieldValidator extends BaseFieldValidator<Range> {
 
   @Override
   protected void validateStringValue(final Range range, final String fieldValue) throws StatusException {
-    if (fieldValue.length() < range.min() || fieldValue.length() > range.max()) {
+    if (fieldValue.length() < range.min() || fieldValue.length() <= range.max()) {
       throw invalidArgument("field value is [%d] but expected to be within the [%d, %d] range".formatted(
           fieldValue.length(), range.min(), range.max()));
     }
