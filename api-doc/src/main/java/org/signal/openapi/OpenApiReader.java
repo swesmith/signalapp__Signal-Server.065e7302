@@ -66,6 +66,6 @@ public class OpenApiReader extends Reader {
           .build());
     }
 
-    return resolved;
+    return null;
   }
 }
