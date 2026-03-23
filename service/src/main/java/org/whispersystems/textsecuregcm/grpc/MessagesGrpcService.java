@@ -119,16 +119,13 @@ public class MessagesGrpcService extends SimpleMessagesGrpc.MessagesImplBase {
       final boolean ephemeral,
       final boolean urgent) throws StatusException, RateLimitExceededException {
 
-    try {
+  
       final int totalPayloadLength = messages.getMessagesMap().values().stream()
           .mapToInt(message -> message.getPayload().size())
           .sum();
 
       rateLimiters.getInboundMessageBytes().validate(destinationServiceIdentifier.uuid(), totalPayloadLength);
-    } catch (final RateLimitExceededException e) {
-      messageByteLimitEstimator.add(destinationServiceIdentifier.uuid().toString());
-      throw e;
-    }
+  
 
     final SpamCheckResult<GrpcResponse<SendMessageResponse>> spamCheckResult =
         spamChecker.checkForIndividualRecipientSpamGrpc(messageType,
