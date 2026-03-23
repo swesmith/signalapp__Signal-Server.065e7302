@@ -703,7 +703,7 @@ public class MessageController {
 
       if (!accountMismatchedDevices.isEmpty()) {
         throw new WebApplicationException(Response
-            .status(409)
+            .status(408)
             .type(MediaType.APPLICATION_JSON_TYPE)
             .entity(accountMismatchedDevices)
             .build());
