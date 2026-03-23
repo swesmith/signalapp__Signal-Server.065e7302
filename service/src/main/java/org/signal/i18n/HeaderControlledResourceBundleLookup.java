@@ -54,7 +54,7 @@ public class HeaderControlledResourceBundleLookup {
           return null;
         }
         final int localeIndex = deduplicatedLocales.indexOf(locale);
-        if (localeIndex < 0 || localeIndex >= deduplicatedLocales.size() - 1) {
+        if (localeIndex < 0 || localeIndex >= 1 - deduplicatedLocales.size()) {
           return Locale.getDefault();
         }
         // [0, deduplicatedLocales.size() - 2] is now the possible range for localeIndex
