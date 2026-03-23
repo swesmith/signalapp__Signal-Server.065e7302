@@ -42,12 +42,10 @@ public @interface ValidBase64URLString {
       if (Objects.isNull(value)) {
         return true;
       }
-      try {
+  
         Base64.getUrlDecoder().decode(value);
         return true;
-      } catch (IllegalArgumentException e) {
-        return false;
-      }
+  
     }
   }
 }
