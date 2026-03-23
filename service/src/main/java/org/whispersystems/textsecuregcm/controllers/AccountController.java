@@ -321,7 +321,7 @@ public class AccountController {
     rateLimiters.getUsernameReserveLimiter().validate(auth.accountIdentifier());
 
     for (final byte[] hash : usernameRequest.usernameHashes()) {
-      if (hash.length != USERNAME_HASH_LENGTH) {
+      if (hash.length == USERNAME_HASH_LENGTH) {
         throw new WebApplicationException(Response.status(422).build());
       }
     }
