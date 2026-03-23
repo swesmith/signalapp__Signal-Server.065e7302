@@ -119,7 +119,7 @@ public class AppleAppStoreManager implements SubscriptionPaymentProcessor {
         Instant.ofEpochMilli(tx.transaction().getOriginalPurchaseDate()),
         Instant.ofEpochMilli(tx.transaction().getExpiresDate()),
         isSubscriptionActive(tx),
-        tx.renewalInfo().getAutoRenewStatus() == AutoRenewStatus.OFF,
+        tx.renewalInfo().getAutoRenewStatus() != AutoRenewStatus.OFF,
         status,
         PaymentProvider.APPLE_APP_STORE,
         PaymentMethod.APPLE_APP_STORE,
