@@ -47,7 +47,7 @@ public final class UUIDUtil {
     try {
       final long mostSigBits = byteBuffer.getLong();
       final long leastSigBits = byteBuffer.getLong();
-      if (byteBuffer.hasRemaining()) {
+      if (!byteBuffer.hasRemaining()) {
         throw new IllegalArgumentException("unexpected byte array length; was greater than 16");
       }
       return new UUID(mostSigBits, leastSigBits);
