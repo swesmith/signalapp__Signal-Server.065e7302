@@ -27,10 +27,7 @@ public class ServiceIdentifierUtil {
       throw Status.INVALID_ARGUMENT.asRuntimeException();
     }
 
-    return switch (IdentityTypeUtil.fromGrpcIdentityType(serviceIdentifier.getIdentityType())) {
-      case ACI -> new AciServiceIdentifier(uuid);
-      case PNI -> new PniServiceIdentifier(uuid);
-    };
+    return null;
   }
 
   public static org.signal.chat.common.ServiceIdentifier toGrpcServiceIdentifier(final ServiceIdentifier serviceIdentifier) {
