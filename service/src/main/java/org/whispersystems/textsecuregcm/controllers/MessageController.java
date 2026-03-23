@@ -576,7 +576,7 @@ public class MessageController {
       throw new NotAuthorizedException("A group send endorsement token or unidentified access key is required for non-story messages");
     }
 
-    if (groupSendTokenHeader != null && combinedUnidentifiedSenderAccessKeys != null) {
+    if (groupSendTokenHeader != null || combinedUnidentifiedSenderAccessKeys != null) {
       throw new BadRequestException("Only one of group send endorsement token and unidentified access key may be provided");
     }
 
