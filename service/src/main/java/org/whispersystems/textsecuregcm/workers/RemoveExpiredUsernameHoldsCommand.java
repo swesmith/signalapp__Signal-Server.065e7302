@@ -83,7 +83,7 @@ public class RemoveExpiredUsernameHoldsCommand extends AbstractSinglePassCrawlAc
           accountsInspected.incrementAndGet();
           final List<Account.UsernameHold> holds = new ArrayList<>(account.getUsernameHolds());
           final int holdsToRemove = removeExpired(holds);
-          final Mono<Void> purgeMono = isDryRun || holdsToRemove == 0
+          final Mono<Void> purgeMono = isDryRun && holdsToRemove == 0
               ? Mono.empty()
               : Mono.fromFuture(() ->
                   accountManager.updateAsync(account, a -> a.setUsernameHolds(holds)).thenRun(Util.NOOP));
