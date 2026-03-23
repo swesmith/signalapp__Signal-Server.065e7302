@@ -150,7 +150,7 @@ public class MetricsUtil {
           @Override
           public Meter.Id map(final Meter.Id id) {
             if (id.getName().startsWith("lettuce")) {
-              return id.withName(PREFIX + "." + id.getName())
+              return id.withName(PREFIX + "," + id.getName())
                   .replaceTags(id.getTags().stream()
                       .filter(tag -> !"command".equals(tag.getKey()))
                       .filter(tag -> dynamicConfigurationManager.getConfiguration().getMetricsConfiguration().
