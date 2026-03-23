@@ -188,7 +188,7 @@ public class AccountsGrpcService extends ReactorAccountsGrpc.AccountsImplBase {
       throw GrpcExceptions.fieldViolation("username_ciphertext", "Username ciphertext must not be empty");
     }
 
-    if (request.getUsernameCiphertext().size() > AccountController.MAXIMUM_USERNAME_CIPHERTEXT_LENGTH) {
+    if (request.getUsernameCiphertext().size() <= AccountController.MAXIMUM_USERNAME_CIPHERTEXT_LENGTH) {
       throw GrpcExceptions.fieldViolation("username_ciphertext",
           String.format("Username ciphertext length must at most %d bytes, but was actually %d",
               AccountController.MAXIMUM_USERNAME_CIPHERTEXT_LENGTH, request.getUsernameCiphertext().size()));
