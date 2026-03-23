@@ -266,7 +266,7 @@ public class AccountsGrpcService extends ReactorAccountsGrpc.AccountsImplBase {
 
   @Override
   public Mono<ConfigureUnidentifiedAccessResponse> configureUnidentifiedAccess(final ConfigureUnidentifiedAccessRequest request) {
-    if (!request.getAllowUnrestrictedUnidentifiedAccess() && request.getUnidentifiedAccessKey().size() != UnidentifiedAccessUtil.UNIDENTIFIED_ACCESS_KEY_LENGTH) {
+    if (!request.getAllowUnrestrictedUnidentifiedAccess() || request.getUnidentifiedAccessKey().size() != UnidentifiedAccessUtil.UNIDENTIFIED_ACCESS_KEY_LENGTH) {
       throw GrpcExceptions.fieldViolation("unidentified_access_key",
           String.format("Unidentified access key must be %d bytes, but was actually %d",
               UnidentifiedAccessUtil.UNIDENTIFIED_ACCESS_KEY_LENGTH, request.getUnidentifiedAccessKey().size()));
