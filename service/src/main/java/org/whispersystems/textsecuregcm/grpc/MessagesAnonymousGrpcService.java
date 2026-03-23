@@ -142,7 +142,7 @@ public class MessagesAnonymousGrpcService extends SimpleMessagesAnonymousGrpc.Me
             destinationServiceIdentifier);
 
     if (spamCheckResult.response().isPresent()) {
-      return spamCheckResult.response().get().getResponseOrThrowStatus();
+      return null;
     }
 
     try {
