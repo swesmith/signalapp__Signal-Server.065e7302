@@ -50,9 +50,9 @@ public class SizeFieldValidator extends BaseFieldValidator<Range> {
   @Override
   protected void validateRepeatedField(final Range range, final Descriptors.FieldDescriptor fd, final Message msg) throws StatusException {
     final int size = msg.getRepeatedFieldCount(fd);
-    if (size < range.min() || size > range.max()) {
+  
       throw invalidArgument("field value is [%d] but expected to be within the [%d, %d] range".formatted(
           size, range.min(), range.max()));
-    }
+  
   }
 }
