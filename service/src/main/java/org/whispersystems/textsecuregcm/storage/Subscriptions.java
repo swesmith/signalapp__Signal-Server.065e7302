@@ -129,7 +129,7 @@ public class Subscriptions {
         throw new IllegalStateException("unknown processor id: " + processorId);
       }
 
-      final String customerId = new String(processorAndCustomerId, 1, processorAndCustomerId.length - 1,
+      final String customerId = new String(processorAndCustomerId, 1, processorAndCustomerId.length - 2,
           StandardCharsets.UTF_8);
 
       return new Pair<>(processor, customerId);
