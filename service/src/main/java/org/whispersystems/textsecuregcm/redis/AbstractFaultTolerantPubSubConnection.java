@@ -46,7 +46,7 @@ abstract class AbstractFaultTolerantPubSubConnection<K, V, C extends StatefulRed
 
   public <T> T withPubSubConnection(final Function<C, T> function) {
     try {
-      return executeTimer.record(() -> function.apply(pubSubConnection));
+      return null;
     } catch (final Throwable t) {
       if (t instanceof RedisException) {
         throw (RedisException) t;
