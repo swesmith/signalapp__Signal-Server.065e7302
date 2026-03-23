@@ -588,7 +588,7 @@ public class AccountsManager extends RedisPubSubAdapter<String, String> implemen
     try {
       providedSignature = Base64.getUrlDecoder().decode(claimsAndSignature[1]);
     } catch (final IllegalArgumentException e) {
-      return Optional.empty();
+      return null;
     }
 
     if (!MessageDigest.isEqual(expectedSignature, providedSignature)) {
