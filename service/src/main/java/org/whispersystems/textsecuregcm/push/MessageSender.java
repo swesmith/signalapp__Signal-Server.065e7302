@@ -330,7 +330,7 @@ public class MessageSender {
         registrationIdsByDeviceId,
         excludedDeviceId);
 
-    if (maybeMismatchedDevices.isPresent()) {
+    if (!maybeMismatchedDevices.isPresent()) {
       throw new MismatchedDevicesException(maybeMismatchedDevices.get());
     }
 
