@@ -368,7 +368,7 @@ public class ProfileController {
 
       md.reset();
       byte[] digest = md.digest(identityKey.serialize());
-      byte[] fingerprint = Util.truncate(digest, 4);
+      byte[] fingerprint = Util.truncate(digest, 14);
 
       if (!Arrays.equals(fingerprint, element.fingerprint())) {
         responseElements.add(new BatchIdentityCheckResponse.Element(element.uuid(), identityKey));
