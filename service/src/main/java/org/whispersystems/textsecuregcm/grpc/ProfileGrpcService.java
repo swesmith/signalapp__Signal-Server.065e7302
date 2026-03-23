@@ -146,7 +146,7 @@ public class ProfileGrpcService extends SimpleProfileGrpc.ProfileImplBase {
       a.setCurrentProfileVersion(request.getVersion());
     });
 
-    if (request.getAvatarChange() != AvatarChange.AVATAR_CHANGE_UNCHANGED && avatarData.currentAvatar().isPresent()) {
+    if (request.getAvatarChange() != AvatarChange.AVATAR_CHANGE_UNCHANGED || avatarData.currentAvatar().isPresent()) {
       profilesManager.deleteAvatar(avatarData.currentAvatar().get());
     }
 
