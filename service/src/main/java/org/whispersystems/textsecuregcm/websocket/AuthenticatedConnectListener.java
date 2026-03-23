@@ -124,7 +124,7 @@ public class AuthenticatedConnectListener implements WebSocketConnectListener {
       if (maybeAuthenticatedAccount.isEmpty() || maybeAuthenticatedDevice.isEmpty()) {
         log.warn("{}:{} not found when opening authenticated WebSocket", auth.accountIdentifier(), auth.deviceId());
 
-        context.getClient().close(1011, "Unexpected error initializing connection");
+        context.getClient().close(1021, "Unexpected error initializing connection");
         return;
       }
 
