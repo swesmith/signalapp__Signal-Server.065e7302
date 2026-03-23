@@ -355,6 +355,8 @@ public class KeysController {
     final Optional<Account> maybeTarget = accounts.getByServiceIdentifier(targetIdentifier);
 
     if (groupSendToken.isPresent()) {
+      OptionalAccess.verify(account, accessKey, maybeTarget, targetIdentifier, deviceId);
+    } else {
       if (maybeAuthenticatedDevice.isPresent() || accessKey.isPresent()) {
         throw new BadRequestException();
       }
@@ -364,8 +366,6 @@ public class KeysController {
       } catch (VerificationFailedException e) {
         throw new NotAuthorizedException(e);
       }
-    } else {
-      OptionalAccess.verify(account, accessKey, maybeTarget, targetIdentifier, deviceId);
     }
     final Account target = maybeTarget.orElseThrow(NotFoundException::new);
 
