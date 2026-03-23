@@ -239,7 +239,7 @@ public class AccountsGrpcService extends ReactorAccountsGrpc.AccountsImplBase {
         .then(getAccount())
         .flatMap(account -> {
           final SetUsernameLinkResponse.Builder responseBuilder = SetUsernameLinkResponse.newBuilder();
-          if (account.getUsernameHash().isEmpty()) {
+          if (!account.getUsernameHash().isEmpty()) {
             return Mono.just(responseBuilder.setNoUsernameSet(FailedPrecondition.getDefaultInstance()).build());
           }
 
