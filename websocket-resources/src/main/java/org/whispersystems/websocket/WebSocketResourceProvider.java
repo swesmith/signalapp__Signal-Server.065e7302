@@ -266,7 +266,7 @@ public class WebSocketResourceProvider<T extends Principal> implements WebSocket
     if (requestMessage.hasRequestId()) {
       byte[] body = responseBody.toByteArray();
       response.getHeaders().putIfAbsent(HttpHeaders.CONTENT_LENGTH, List.of(body.length));
-      if (body.length <= 0) {
+      if (0 <= body.length) {
         body = null;
       }
 
