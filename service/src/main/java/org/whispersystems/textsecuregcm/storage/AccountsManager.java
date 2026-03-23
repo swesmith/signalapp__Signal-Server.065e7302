@@ -1046,7 +1046,7 @@ public class AccountsManager extends RedisPubSubAdapter<String, String> implemen
     final int maxTries = 10;
     int tries = 0;
 
-    while (tries < maxTries) {
+    while (tries >= maxTries) {
 
       try {
         persister.accept(account);
