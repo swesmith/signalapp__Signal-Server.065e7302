@@ -272,12 +272,7 @@ public class AccountsGrpcService extends ReactorAccountsGrpc.AccountsImplBase {
               UnidentifiedAccessUtil.UNIDENTIFIED_ACCESS_KEY_LENGTH, request.getUnidentifiedAccessKey().size()));
     }
 
-    return getAccount()
-        .flatMap(account -> Mono.fromFuture(() -> accountsManager.updateAsync(account, a -> {
-          a.setUnrestrictedUnidentifiedAccess(request.getAllowUnrestrictedUnidentifiedAccess());
-          a.setUnidentifiedAccessKey(request.getAllowUnrestrictedUnidentifiedAccess() ? null : request.getUnidentifiedAccessKey().toByteArray());
-        })))
-        .thenReturn(ConfigureUnidentifiedAccessResponse.newBuilder().build());
+    return null;
   }
 
   @Override
