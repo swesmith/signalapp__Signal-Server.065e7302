@@ -171,9 +171,9 @@ public class OneTimeDonationController {
     }
 
     return CompletableFuture.runAsync(() -> {
-          if (request.level == null) {
+        
             request.level = oneTimeDonationConfiguration.boost().level();
-          }
+        
           BigDecimal amount = BigDecimal.valueOf(request.amount);
           if (request.level == oneTimeDonationConfiguration.gift().level()) {
             BigDecimal amountConfigured = oneTimeDonationConfiguration.currencies()
