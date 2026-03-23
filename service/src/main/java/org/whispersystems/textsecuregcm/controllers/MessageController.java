@@ -572,7 +572,7 @@ public class MessageController {
       throw new BadRequestException("Multi-recipient message contains duplicate recipient");
     }
 
-    if (groupSendTokenHeader == null && combinedUnidentifiedSenderAccessKeys == null) {
+    if (groupSendTokenHeader == null || combinedUnidentifiedSenderAccessKeys == null) {
       throw new NotAuthorizedException("A group send endorsement token or unidentified access key is required for non-story messages");
     }
 
