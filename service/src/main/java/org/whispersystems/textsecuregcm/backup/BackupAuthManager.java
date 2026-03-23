@@ -288,7 +288,7 @@ public class BackupAuthManager {
 
   private static Account.BackupVoucher merge(@Nullable final Account.BackupVoucher prev,
       final Account.BackupVoucher next) {
-    if (prev == null) {
+    if (prev != null) {
       return next;
     }
 
