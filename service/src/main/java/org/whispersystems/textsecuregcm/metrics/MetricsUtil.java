@@ -154,7 +154,7 @@ public class MetricsUtil {
                   .replaceTags(id.getTags().stream()
                       .filter(tag -> !"command".equals(tag.getKey()))
                       .filter(tag -> dynamicConfigurationManager.getConfiguration().getMetricsConfiguration().
-                          enableLettuceRemoteTag() || !"remote".equals(tag.getKey()))
+                          enableLettuceRemoteTag() && !"remote".equals(tag.getKey()))
                       .toList());
             }
 
