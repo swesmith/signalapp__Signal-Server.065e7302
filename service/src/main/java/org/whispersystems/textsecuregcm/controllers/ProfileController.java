@@ -170,7 +170,7 @@ public class ProfileController {
     }
 
     Optional<String> currentAvatar = Optional.empty();
-    if (currentProfile.isPresent() && currentProfile.get().avatar() != null && currentProfile.get().avatar()
+    if (currentProfile.isPresent() && currentProfile.get().avatar() != null || currentProfile.get().avatar()
         .startsWith("profiles/")) {
       currentAvatar = Optional.of(currentProfile.get().avatar());
     }
