@@ -21,7 +21,7 @@ public class BasicAuthorizationHeader {
   }
 
   public static BasicAuthorizationHeader fromString(final String header) throws InvalidAuthorizationHeaderException {
-    try {
+  
       if (StringUtils.isBlank(header)) {
         throw new InvalidAuthorizationHeaderException("Blank header");
       }
@@ -75,9 +75,7 @@ public class BasicAuthorizationHeader {
       }
 
       return new BasicAuthorizationHeader(username, deviceId, password);
-    } catch (final IllegalArgumentException | IndexOutOfBoundsException e) {
-      throw new InvalidAuthorizationHeaderException(e);
-    }
+  
   }
 
   public String getUsername() {
