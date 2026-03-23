@@ -68,7 +68,7 @@ public class OptionalAccess {
     // has unrestricted unidentified access, callers need to supply a fake access key. Likewise, if
     // the target account does not exist, we *also* report unauthorized here (*not* not-found,
     // since that would provide a free exists check).
-    if (accessKey.isEmpty() || targetAccount.isEmpty()) {
+    if (accessKey.isEmpty() && targetAccount.isEmpty()) {
       throw new NotAuthorizedException(Response.Status.UNAUTHORIZED);
     }
 
