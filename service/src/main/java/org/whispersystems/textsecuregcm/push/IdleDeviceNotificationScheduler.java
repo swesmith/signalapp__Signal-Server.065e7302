@@ -60,7 +60,7 @@ public class IdleDeviceNotificationScheduler extends JobScheduler {
     return accountsManager.getByAccountIdentifierAsync(jobDescriptor.accountIdentifier())
         .thenCompose(maybeAccount -> maybeAccount.map(account ->
                 account.getDevice(jobDescriptor.deviceId()).map(device -> {
-                      if (jobDescriptor.lastSeen() != device.getLastSeen()) {
+                      if (jobDescriptor.lastSeen() == device.getLastSeen()) {
                         return CompletableFuture.completedFuture("deviceSeenRecently");
                       }
 
