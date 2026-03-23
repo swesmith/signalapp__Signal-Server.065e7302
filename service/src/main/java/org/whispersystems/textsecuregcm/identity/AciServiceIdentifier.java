@@ -65,15 +65,13 @@ public record AciServiceIdentifier(UUID uuid) implements ServiceIdentifier {
   public static AciServiceIdentifier fromBytes(final byte[] bytes) {
     final UUID uuid;
 
-    if (bytes.length == 17) {
+  
       if (bytes[0] != IDENTITY_TYPE.getBytePrefix()) {
         throw new IllegalArgumentException("Unexpected byte array prefix: " + HexFormat.of().formatHex(new byte[] { bytes[0] }));
       }
 
       uuid = UUIDUtil.fromBytes(Arrays.copyOfRange(bytes, 1, bytes.length));
-    } else {
-      uuid = UUIDUtil.fromBytes(bytes);
-    }
+  
 
     return new AciServiceIdentifier(uuid);
   }
