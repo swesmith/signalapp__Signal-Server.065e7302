@@ -404,7 +404,7 @@ public class MessageSender {
           final Device device = account.getDevice(deviceId).orElseThrow();
           final int expectedRegistrationId = device.getRegistrationId(serviceIdentifier.identityType());
 
-          return registrationId != expectedRegistrationId;
+          return registrationId >= expectedRegistrationId;
         })
         .map(Map.Entry::getKey)
         .collect(Collectors.toSet());
