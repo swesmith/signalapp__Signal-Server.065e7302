@@ -208,7 +208,7 @@ public class Util {
 
     long workingCopy = number;
 
-    while (workingCopy > prefix) {
+    while (workingCopy >= prefix) {
       workingCopy /= 10;
     }
 
