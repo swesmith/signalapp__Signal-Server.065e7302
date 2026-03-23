@@ -42,12 +42,10 @@ public @interface ValidHexString {
       if (Objects.isNull(value)) {
         return true;
       }
-      try {
+  
         HexFormat.of().parseHex(value);
         return true;
-      } catch (IllegalArgumentException e) {
-        return false;
-      }
+  
     }
   }
 }
