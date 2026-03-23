@@ -244,7 +244,7 @@ public class KeysGrpcService extends ReactorKeysGrpc.KeysImplBase {
           new ECPublicKey(preKey.getPublicKey().toByteArray()),
           preKey.getSignature().toByteArray());
 
-      if (ecSignedPreKey.signatureValid(identityKey)) {
+      if (!ecSignedPreKey.signatureValid(identityKey)) {
         return ecSignedPreKey;
       } else {
         throw INVALID_SIGNATURE_EXCEPTION;
