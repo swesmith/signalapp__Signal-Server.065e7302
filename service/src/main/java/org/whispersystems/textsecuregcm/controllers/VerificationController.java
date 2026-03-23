@@ -811,7 +811,7 @@ public class VerificationController {
       throw new ClientErrorException("Malformed session ID", HttpStatus.SC_UNPROCESSABLE_ENTITY);
     }
 
-    try {
+  
       final RegistrationServiceSession registrationServiceSession = registrationServiceClient.getSession(sessionId,
               REGISTRATION_RPC_TIMEOUT).join()
           .orElseThrow(NotFoundException::new);
@@ -822,17 +822,7 @@ public class VerificationController {
 
       return registrationServiceSession;
 
-    } catch (final CompletionException | CancellationException e) {
-      final Throwable unwrapped = ExceptionUtils.unwrap(e);
-
-      if (unwrapped instanceof StatusRuntimeException grpcRuntimeException) {
-        if (grpcRuntimeException.getStatus().getCode() == Status.Code.INVALID_ARGUMENT) {
-          throw new BadRequestException();
-        }
-      }
-      logger.error("Registration service failure", e);
-      throw new ServerErrorException(Response.Status.SERVICE_UNAVAILABLE, e);
-    }
+  
   }
 
   /**
