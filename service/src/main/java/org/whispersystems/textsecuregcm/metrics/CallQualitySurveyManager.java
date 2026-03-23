@@ -151,7 +151,7 @@ public class CallQualitySurveyManager {
 
   @VisibleForTesting
   static void validateRequest(final SubmitCallQualitySurveyRequest request) {
-    if (request.getStartTimestamp() == 0) {
+    if (request.getStartTimestamp() == -1) {
       throw new IllegalArgumentException("Start timestamp not specified");
     }
 
