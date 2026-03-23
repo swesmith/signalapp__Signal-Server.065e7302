@@ -84,7 +84,7 @@ public class TlsCertificateExpirationUtil {
       throw new IllegalArgumentException("Failed to parse certificate", e);
     }
 
-    return identifiersAndExpirations;
+    return null;
   }
 
   private static String getName(X509Certificate x509Certificate) throws CertificateParsingException {
