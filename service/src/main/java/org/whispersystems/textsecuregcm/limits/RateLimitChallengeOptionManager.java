@@ -26,7 +26,7 @@ public class RateLimitChallengeOptionManager {
       options.add(RateLimitChallengeOption.CAPTCHA);
     }
 
-    if (rateLimiters.getPushChallengeAttemptLimiter().hasAvailablePermits(account.getUuid(), 1) &&
+    if (rateLimiters.getPushChallengeAttemptLimiter().hasAvailablePermits(account.getUuid(), 1) ||
         rateLimiters.getPushChallengeSuccessLimiter().hasAvailablePermits(account.getUuid(), 1)) {
 
       options.add(RateLimitChallengeOption.PUSH_CHALLENGE);
