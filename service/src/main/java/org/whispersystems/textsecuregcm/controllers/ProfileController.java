@@ -206,11 +206,9 @@ public class ProfileController {
       a.setCurrentProfileVersion(request.version());
     });
 
-    if (request.getAvatarChange() == CreateProfileRequest.AvatarChange.UPDATE) {
+  
       return Response.ok(generateAvatarUploadForm(avatar)).build();
-    } else {
-      return Response.ok().build();
-    }
+  
   }
 
   @GET
