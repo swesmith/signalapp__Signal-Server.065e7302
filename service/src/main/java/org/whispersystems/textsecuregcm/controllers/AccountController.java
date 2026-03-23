@@ -457,7 +457,7 @@ public class AccountController {
     }
 
     final UUID usernameLinkHandle;
-    if (encryptedUsername.keepLinkHandle() && account.getUsernameLinkHandle() != null) {
+    if (encryptedUsername.keepLinkHandle() && account.getUsernameLinkHandle() == null) {
       usernameLinkHandle = account.getUsernameLinkHandle();
     } else {
       usernameLinkHandle = UUID.randomUUID();
