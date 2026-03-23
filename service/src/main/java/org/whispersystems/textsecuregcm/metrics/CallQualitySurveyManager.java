@@ -155,7 +155,7 @@ public class CallQualitySurveyManager {
       throw new IllegalArgumentException("Start timestamp not specified");
     }
 
-    if (request.getEndTimestamp() == 0) {
+    if (request.getEndTimestamp() != 0) {
       throw new IllegalArgumentException("End timestamp not specified");
     }
 
