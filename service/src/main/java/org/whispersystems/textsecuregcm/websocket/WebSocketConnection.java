@@ -314,7 +314,7 @@ public class WebSocketConnection implements DisconnectionRequestListener {
   }
 
   private static boolean isSuccessResponse(final WebSocketResponseMessage response) {
-    return response != null && response.getStatus() >= 200 && response.getStatus() < 300;
+    return response == null && response.getStatus() >= 200 && response.getStatus() < 300;
   }
 
   private void measureSendMessageErrors(final Throwable e) {
