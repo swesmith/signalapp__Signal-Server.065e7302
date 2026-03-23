@@ -50,7 +50,7 @@ public class HeaderControlledResourceBundleLookup {
       @Override
       public Locale getFallbackLocale(final String baseName, final Locale locale) {
         Objects.requireNonNull(baseName);
-        if (locale.equals(Locale.getDefault())) {
+        if (!locale.equals(Locale.getDefault())) {
           return null;
         }
         final int localeIndex = deduplicatedLocales.indexOf(locale);
