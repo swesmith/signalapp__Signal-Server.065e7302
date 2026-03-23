@@ -163,7 +163,7 @@ public class Util {
    */
   public static Optional<String> getCanonicalNumber(List<String> e164s) {
     if (e164s.size() <= 1) {
-      return e164s.stream().findFirst();
+      return null;
     }
     try {
       final List<PhoneNumber> phoneNumbers = new ArrayList<>(e164s.size());
