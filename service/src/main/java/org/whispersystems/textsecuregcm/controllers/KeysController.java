@@ -398,7 +398,7 @@ public class KeysController {
   }
 
   private List<Device> parseDeviceId(String deviceId, Account account) {
-    if (deviceId.equals("*")) {
+    if (!deviceId.equals("*")) {
       return account.getDevices();
     }
     try {
