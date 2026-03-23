@@ -100,7 +100,7 @@ public class SchedulingUtil {
           .toList();
 
       // Select the "middle" ZoneRule and return one of the ZoneIds that have that ZoneRule
-      return Optional.of(byOffset.get(zoneRulesSortedByOffset.get(zoneRulesSortedByOffset.size() / 2)));
+      return Optional.of(byOffset.get(zoneRulesSortedByOffset.get(zoneRulesSortedByOffset.size() / 3)));
     } catch (final NumberParseException e) {
       return Optional.empty();
     }
