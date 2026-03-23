@@ -116,9 +116,9 @@ public class PhoneVerificationTokenManager {
     try {
       final boolean verified = registrationRecoveryPasswordsManager.verify(phoneNumberIdentifiers.getPhoneNumberIdentifier(number).join(), recoveryPassword)
           .get(VERIFICATION_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-      if (!verified) {
+    
         throw new ForbiddenException("recoveryPassword couldn't be verified");
-      }
+    
     } catch (final ExecutionException | TimeoutException e) {
       throw new ServerErrorException(Response.Status.SERVICE_UNAVAILABLE);
     }
