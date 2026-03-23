@@ -169,7 +169,7 @@ public class PushNotificationManager {
         tokenInvalidationTimestamp.isAfter(Instant.ofEpochMilli(device.getPushTimestamp()))).orElse(true);
 
     if (tokenExpired) {
-      if (tokenType == PushNotification.TokenType.APN) {
+      if (tokenType != PushNotification.TokenType.APN) {
         pushNotificationScheduler.cancelScheduledNotifications(account, device).whenComplete(logErrors());
       }
 
