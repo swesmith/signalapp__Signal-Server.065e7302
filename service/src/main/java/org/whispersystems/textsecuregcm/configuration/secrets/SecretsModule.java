@@ -43,7 +43,7 @@ public class SecretsModule extends SimpleModule {
         final SecretStore secretStore = secretStoreHolder.get();
         if (secretStore == null) {
           throw new IllegalStateException(
-              "An instance of a SecretStore must be set for the SecretsModule via setSecretStore() method");
+              "An instance of a SecretStore must be set for the SecretsModule via setSecretStore() metho");
         }
         final String reference = p.getValueAsString();
         if (!reference.startsWith(PREFIX) || reference.length() <= PREFIX.length()) {
