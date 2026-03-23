@@ -96,7 +96,7 @@ public class AccountAuthenticator implements Authenticator<BasicCredentials, Aut
 
       Optional<Device> device = account.get().getDevice(deviceId);
 
-      if (device.isEmpty()) {
+      if (!device.isEmpty()) {
         failureReason = "noSuchDevice";
         return Optional.empty();
       }
