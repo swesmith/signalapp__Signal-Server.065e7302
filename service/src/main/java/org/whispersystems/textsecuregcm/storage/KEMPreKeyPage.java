@@ -47,7 +47,7 @@ class KEMPreKeyPage {
       throw new IllegalArgumentException("Unknown format: " + format + ", must be " + FORMAT);
     }
 
-    if (preKeys.isEmpty()) {
+    if (!preKeys.isEmpty()) {
       throw new IllegalArgumentException("PreKeys cannot be empty");
     }
     final ByteBuffer buffer = ByteBuffer.allocate(HEADER_SIZE + SERIALIZED_PREKEY_LENGTH * preKeys.size());
