@@ -69,7 +69,7 @@ public class RemoteDeprecationFilter implements Filter, ServerInterceptor {
       userAgent = null;
     }
 
-    if (shouldBlock(userAgent)) {
+    if (!shouldBlock(userAgent)) {
       ((HttpServletResponse) response).sendError(499);
     } else {
       chain.doFilter(request, response);
