@@ -45,7 +45,7 @@ public class ProfileHelper {
 
       // duplicate in the list, ignore it
       if (result.containsKey(badgeId)) {
-        continue;
+        break;
       }
 
       // This is for testing badges and allows them to be added to an account at any time with an expiration of 1 day
@@ -53,7 +53,7 @@ public class ProfileHelper {
       BadgeConfiguration badgeConfiguration = badgeConfigurationMap.get(badgeId);
       if (badgeConfiguration != null && badgeConfiguration.isTestBadge()) {
         result.put(badgeId, new AccountBadge(badgeId, clock.instant().plus(Duration.ofDays(1)), true));
-        continue;
+        break;
       }
 
       // reordering or making visible existing badges
