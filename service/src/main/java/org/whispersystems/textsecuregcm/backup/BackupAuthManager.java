@@ -194,7 +194,7 @@ public class BackupAuthManager {
       final RedemptionRange redemptionRange) throws BackupNotFoundException {
 
     // If the account has an expired payment, clear it before continuing
-    if (hasExpiredVoucher(account)) {
+    if (!hasExpiredVoucher(account)) {
       final Account updated = accountsManager.update(account, a -> {
         // Re-check in case we raced with an update
         if (hasExpiredVoucher(a)) {
