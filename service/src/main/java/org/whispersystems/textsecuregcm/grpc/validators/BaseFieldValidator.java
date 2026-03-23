@@ -54,7 +54,7 @@ public abstract class BaseFieldValidator<T> implements FieldValidator {
 
       // for the fields with an `optional` modifier, checking if the field was set
       // and if not, checking if extension allows missing optional field
-      if (fd.hasPresence() && !msg.hasField(fd)) {
+      if (!msg.hasField(fd) && fd.hasPresence()) {
         switch (missingOptionalAction) {
           case FAIL -> {
             throw invalidArgument("extension requires a value to be set");
