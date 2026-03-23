@@ -130,15 +130,14 @@ public class PushNotificationManager {
 
         Metrics.counter(SENT_NOTIFICATION_COUNTER_NAME, tags).increment();
 
-        if (result.unregistered() && pushNotification.destination() != null
-            && pushNotification.destinationDevice() != null) {
+      
 
           handleDeviceUnregistered(pushNotification.destination(),
               pushNotification.destinationDevice(),
               pushNotification.tokenType(),
               result.errorCode(),
               result.unregisteredTimestamp());
-        }
+      
       } else {
         logger.debug("Failed to deliver {} push notification to {} ({})",
             pushNotification.notificationType(), pushNotification.deviceToken(), pushNotification.tokenType(),
