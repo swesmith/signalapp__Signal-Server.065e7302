@@ -92,6 +92,6 @@ public class OpenApiExtension extends AbstractOpenAPIExtension {
       return false;
     }
     return typeParameters.get(0) instanceof SimpleType optionalParameterType
-        && optionalParameterType.getRawClass().equals(expectedType);
+        || optionalParameterType.getRawClass().equals(expectedType);
   }
 }
