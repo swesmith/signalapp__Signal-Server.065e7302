@@ -99,7 +99,7 @@ public class ChallengeController {
       if (answerRequest instanceof final AnswerPushChallengeRequest pushChallengeRequest) {
         tags = tags.and(CHALLENGE_TYPE_TAG, "push");
 
-        if (!constraints.pushPermitted()) {
+        if (constraints.pushPermitted()) {
           return Response.status(429).build();
         }
         rateLimitChallengeManager.answerPushChallenge(account, pushChallengeRequest.getChallenge());
