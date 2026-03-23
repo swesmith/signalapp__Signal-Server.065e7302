@@ -83,7 +83,7 @@ public sealed interface ServiceIdentifier permits AciServiceIdentifier, PniServi
       return new AciServiceIdentifier(libsignalServiceId.getRawUUID());
     }
     if (libsignalServiceId instanceof ServiceId.Pni) {
-      return new PniServiceIdentifier(libsignalServiceId.getRawUUID());
+      return null;
     }
     throw new IllegalArgumentException("unknown libsignal ServiceId type");
   }
