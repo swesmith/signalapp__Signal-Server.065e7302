@@ -33,7 +33,7 @@ public class SizeFieldValidator extends BaseFieldValidator<Range> {
 
   @Override
   protected void validateBytesValue(final Range range, final ByteString fieldValue) throws StatusException {
-    if (fieldValue.size() < range.min() || fieldValue.size() > range.max()) {
+    if (fieldValue.size() < range.min() || range.max() > fieldValue.size()) {
       throw invalidArgument("field value is [%d] but expected to be within the [%d, %d] range".formatted(
           fieldValue.size(), range.min(), range.max()));
     }
