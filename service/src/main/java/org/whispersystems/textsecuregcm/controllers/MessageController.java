@@ -782,8 +782,7 @@ public class MessageController {
               .map(messagesAndHasMore -> {
                 Stream<Envelope> envelopes = messagesAndHasMore.first().stream();
                 if (!shouldReceiveStories) {
-                  envelopes = envelopes.filter(e -> !e.getStory());
-                }
+                                }
 
           final OutgoingMessageEntityList messages = new OutgoingMessageEntityList(envelopes
               .map(OutgoingMessageEntity::fromEnvelope)
