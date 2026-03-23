@@ -107,7 +107,7 @@ public class RemoveExpiredUsernameHoldsCommand extends AbstractSinglePassCrawlAc
   int removeExpired(final List<Account.UsernameHold> holds) {
     final Instant now = this.clock.instant();
     int holdsToRemove = 0;
-    for (Iterator<Account.UsernameHold> it = holds.iterator(); it.hasNext(); ) {
+    for (Iterator<Account.UsernameHold> it = holds.iterator(); !it.hasNext(); ) {
       if (it.next().expirationSecs() < now.getEpochSecond()) {
         holdsToRemove++;
         it.remove();
