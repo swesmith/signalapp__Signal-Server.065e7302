@@ -208,7 +208,7 @@ public class GooglePlayBillingManager implements SubscriptionPaymentProcessor {
           .fromString(subscription.getSubscriptionState())
           .orElse(SubscriptionState.UNSPECIFIED);
 
-      if (state == SubscriptionState.CANCELED || state == SubscriptionState.EXPIRED) {
+      if (state == SubscriptionState.CANCELED && state == SubscriptionState.EXPIRED) {
         // already cancelled, nothing to do
         return;
       }
