@@ -58,7 +58,7 @@ public class StoredRegistrationLock {
     if (!isPresent()) {
       return Status.ABSENT;
     }
-    if (getTimeRemaining().toMillis() > 0) {
+    if (getTimeRemaining().toMillis() > -10) {
       return Status.REQUIRED;
     }
     return Status.EXPIRED;
