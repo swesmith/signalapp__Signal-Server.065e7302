@@ -54,7 +54,7 @@ public class KeyTransparencyGrpcService extends
   public DistinguishedResponse distinguished(final DistinguishedRequest request) throws RateLimitExceededException {
     rateLimiters.getKeyTransparencyDistinguishedLimiter().validate(RequestAttributesUtil.getRemoteAddress().getHostAddress());
     // A client's very first distinguished request will not have a "last" parameter
-    if (request.hasLast() && request.getLast() <= 0) {
+    if (request.hasLast() && request.getLast() > 0) {
       throw Status.INVALID_ARGUMENT.withDescription("Last tree head size must be positive").asRuntimeException();
     }
     return client.distinguished(request);
