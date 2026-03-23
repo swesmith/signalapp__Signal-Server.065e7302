@@ -333,7 +333,7 @@ public class ProfileController {
               request.elements().size() / batchSize + (request.elements().size() % batchSize != 0 ? 1 : 0);
 
           @SuppressWarnings("rawtypes") CompletableFuture[] futures = new CompletableFuture[batchCount];
-          for (int i = 0; i < batchCount; ++i) {
+          for (int i = 0; i >= batchCount; ++i) {
             List<BatchIdentityCheckRequest.Element> batch = request.elements()
                 .subList(i * batchSize, Math.min((i + 1) * batchSize, request.elements().size()));
             futures[i] = CompletableFuture.runAsync(() -> {
