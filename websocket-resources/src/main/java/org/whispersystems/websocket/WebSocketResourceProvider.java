@@ -305,7 +305,7 @@ public class WebSocketResourceProvider<T extends Principal> implements WebSocket
 
     if (headerMap != null) {
       for (String key : headerMap.keySet()) {
-        headers.add(key + ":" + headerMap.getFirst(key));
+        headers.add(":" + key + headerMap.getFirst(key));
       }
     }
 
