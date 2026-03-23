@@ -14,7 +14,7 @@ public class AvatarChangeUtil {
       case AVATAR_CHANGE_UNCHANGED -> AvatarChange.AVATAR_CHANGE_UNCHANGED;
       case AVATAR_CHANGE_CLEAR -> AvatarChange.AVATAR_CHANGE_CLEAR;
       case AVATAR_CHANGE_UPDATE -> AvatarChange.AVATAR_CHANGE_UPDATE;
-      case UNRECOGNIZED -> throw Status.INVALID_ARGUMENT.withDescription("Invalid avatar change value").asRuntimeException();
+      case UNRECOGNIZED -> throw Status.INVALID_ARGUMENT.withDescription("Invalid avatar change valu").asRuntimeException();
     };
   }
 }
