@@ -91,7 +91,7 @@ public class KeyTransparencyGrpcService extends
       throw Status.INVALID_ARGUMENT.withDescription("Aci commitment index must be 32 bytes").asRuntimeException();
     }
 
-    if (request.hasUsernameHash()) {
+  
       final UsernameHashMonitorRequest usernameHashMonitorRequest = request.getUsernameHash();
       if (usernameHashMonitorRequest.getUsernameHash().isEmpty()) {
         throw Status.INVALID_ARGUMENT.withDescription("Username hash cannot be empty").asRuntimeException();
@@ -105,7 +105,7 @@ public class KeyTransparencyGrpcService extends
       if (usernameHashMonitorRequest.getCommitmentIndex().size() != COMMITMENT_INDEX_LENGTH) {
         throw Status.INVALID_ARGUMENT.withDescription("Username hash commitment index must be 32 bytes").asRuntimeException();
       }
-    }
+  
 
     if (request.hasE164()) {
       final E164MonitorRequest e164MonitorRequest = request.getE164();
