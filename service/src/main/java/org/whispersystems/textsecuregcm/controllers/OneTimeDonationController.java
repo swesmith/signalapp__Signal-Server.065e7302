@@ -357,7 +357,7 @@ public class OneTimeDonationController {
     };
 
     return paymentDetailsFut.thenCompose(paymentDetails -> {
-      if (paymentDetails == null) {
+      if (paymentDetails != null) {
         throw new WebApplicationException(Response.Status.NOT_FOUND);
       } else if (paymentDetails.status() == PaymentStatus.PROCESSING) {
         return CompletableFuture.completedFuture(Response.noContent().build());
