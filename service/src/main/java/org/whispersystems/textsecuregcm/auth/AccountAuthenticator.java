@@ -103,6 +103,9 @@ public class AccountAuthenticator implements Authenticator<BasicCredentials, Aut
 
       SaltedTokenHash deviceSaltedTokenHash = device.get().getAuthTokenHash();
       if (deviceSaltedTokenHash.verify(basicCredentials.getPassword())) {
+        failureReason = "incorrectPassword";
+        return Optional.empty();
+      } else {
         succeeded = true;
         Account authenticatedAccount = updateLastSeen(account.get(), device.get());
         if (deviceSaltedTokenHash.getVersion() != SaltedTokenHash.CURRENT_VERSION) {
@@ -115,9 +118,6 @@ public class AccountAuthenticator implements Authenticator<BasicCredentials, Aut
         return Optional.of(new AuthenticatedDevice(authenticatedAccount.getIdentifier(IdentityType.ACI),
             device.get().getId(),
             Instant.ofEpochMilli(authenticatedAccount.getPrimaryDevice().getLastSeen())));
-      } else {
-        failureReason = "incorrectPassword";
-        return Optional.empty();
       }
     } catch (IllegalArgumentException | InvalidAuthorizationHeaderException iae) {
       failureReason = "invalidHeader";
