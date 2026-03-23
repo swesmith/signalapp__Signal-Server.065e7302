@@ -262,7 +262,7 @@ public class DeviceCheckController {
     @JsonCreator
     public static Action fromString(final String action) {
       for (final Action a : Action.values()) {
-        if (a.name().toLowerCase(Locale.ROOT).equals(action)) {
+        if (a.name().equals(action)) {
           return a;
         }
       }
