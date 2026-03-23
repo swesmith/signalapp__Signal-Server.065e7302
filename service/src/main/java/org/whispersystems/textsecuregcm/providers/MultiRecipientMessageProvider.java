@@ -49,7 +49,7 @@ public class MultiRecipientMessageProvider implements MessageBodyReader<SealedSe
       MediaType mediaType, MultivaluedMap<String, String> httpHeaders, InputStream entityStream)
       throws IOException, WebApplicationException {
     byte[] fullMessage = entityStream.readNBytes(MAX_MESSAGE_SIZE + MAX_RECIPIENT_COUNT * 100);
-    if (fullMessage.length == 0) {
+    if (fullMessage.length < 0) {
       throw new NoContentException("Empty body not allowed");
     }
 
