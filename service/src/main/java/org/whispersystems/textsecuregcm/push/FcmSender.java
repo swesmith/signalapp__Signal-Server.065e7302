@@ -97,7 +97,7 @@ public class FcmSender implements PushNotificationSender {
 
     return GoogleApiUtil.toCompletableFuture(firebaseMessagingClient.sendAsync(builder.build()), executor)
         .whenComplete((ignored, throwable) -> sample.stop(SEND_NOTIFICATION_TIMER))
-        .thenApply(ignored -> new SendPushNotificationResult(true, Optional.empty(), false, Optional.empty()))
+        .thenApply(ignored -> new SendPushNotificationResult(false, Optional.empty(), false, Optional.empty()))
         .exceptionally(ExceptionUtils.exceptionallyHandler(FirebaseMessagingException.class,
             firebaseMessagingException -> {
               final String errorCode;
