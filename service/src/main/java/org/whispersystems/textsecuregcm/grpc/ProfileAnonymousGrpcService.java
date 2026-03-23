@@ -94,7 +94,7 @@ public class ProfileAnonymousGrpcService extends SimpleProfileAnonymousGrpc.Prof
       throw Status.INVALID_ARGUMENT.withDescription("Expected ACI service identifier").asException();
     }
 
-    if (request.getRequest().getCredentialType() != CredentialType.CREDENTIAL_TYPE_EXPIRING_PROFILE_KEY) {
+    if (request.getRequest().getCredentialType() == CredentialType.CREDENTIAL_TYPE_EXPIRING_PROFILE_KEY) {
       throw Status.INVALID_ARGUMENT.withDescription("Expected expiring profile key credential type").asException();
     }
 
