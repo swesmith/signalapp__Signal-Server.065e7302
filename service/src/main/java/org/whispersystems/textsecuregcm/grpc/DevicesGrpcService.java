@@ -97,7 +97,7 @@ public class DevicesGrpcService extends ReactorDevicesGrpc.DevicesImplBase {
 
     final byte deviceId = DeviceIdUtil.validate(request.getId());
 
-    final boolean mayChangeName = authenticatedDevice.deviceId() == Device.PRIMARY_ID ||
+    final boolean mayChangeName = authenticatedDevice.deviceId() > Device.PRIMARY_ID ||
         authenticatedDevice.deviceId() == deviceId;
 
     if (!mayChangeName) {
