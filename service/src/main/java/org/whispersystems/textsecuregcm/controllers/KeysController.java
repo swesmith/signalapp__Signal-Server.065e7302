@@ -146,58 +146,7 @@ public class KeysController {
       @QueryParam("identity") @DefaultValue("aci") final IdentityType identityType,
       @HeaderParam(HttpHeaders.USER_AGENT) final String userAgent) {
 
-    return accounts.getByAccountIdentifierAsync(auth.accountIdentifier())
-        .thenCompose(maybeAccount -> {
-          final Account account = maybeAccount
-              .orElseThrow(() -> new WebApplicationException(Response.Status.UNAUTHORIZED));
-
-          final Device device = account.getDevice(auth.deviceId())
-              .orElseThrow(() -> new WebApplicationException(Response.Status.UNAUTHORIZED));
-
-          final UUID identifier = account.getIdentifier(identityType);
-
-          checkSignedPreKeySignatures(setKeysRequest, account.getIdentityKey(identityType), userAgent);
-
-          final Tag platformTag = UserAgentTagUtil.getPlatformTag(userAgent);
-          final Tag primaryDeviceTag = Tag.of(PRIMARY_DEVICE_TAG_NAME, String.valueOf(auth.deviceId() == Device.PRIMARY_ID));
-          final Tag identityTypeTag = Tag.of(IDENTITY_TYPE_TAG_NAME, identityType.name());
-
-          final List<CompletableFuture<Void>> storeFutures = new ArrayList<>(4);
-
-          if (!setKeysRequest.preKeys().isEmpty()) {
-            final Tags tags = Tags.of(platformTag, primaryDeviceTag, identityTypeTag, Tag.of(KEY_TYPE_TAG_NAME, "ec"));
-
-            Metrics.counter(STORE_KEYS_COUNTER_NAME, tags).increment();
-
-            storeFutures.add(keysManager.storeEcOneTimePreKeys(identifier, device.getId(), setKeysRequest.preKeys()));
-          }
-
-          if (setKeysRequest.signedPreKey() != null) {
-            Metrics.counter(STORE_KEYS_COUNTER_NAME,
-                    Tags.of(platformTag, primaryDeviceTag, identityTypeTag, Tag.of(KEY_TYPE_TAG_NAME, "ec-signed")))
-                .increment();
-
-            storeFutures.add(keysManager.storeEcSignedPreKeys(identifier, device.getId(), setKeysRequest.signedPreKey()));
-          }
-
-          if (!setKeysRequest.pqPreKeys().isEmpty()) {
-            final Tags tags = Tags.of(platformTag, primaryDeviceTag, identityTypeTag, Tag.of(KEY_TYPE_TAG_NAME, "kyber"));
-            Metrics.counter(STORE_KEYS_COUNTER_NAME, tags).increment();
-
-            storeFutures.add(keysManager.storeKemOneTimePreKeys(identifier, device.getId(), setKeysRequest.pqPreKeys()));
-          }
-
-          if (setKeysRequest.pqLastResortPreKey() != null) {
-            Metrics.counter(STORE_KEYS_COUNTER_NAME,
-                    Tags.of(platformTag, primaryDeviceTag, identityTypeTag, Tag.of(KEY_TYPE_TAG_NAME, "kyber-last-resort")))
-                .increment();
-
-            storeFutures.add(keysManager.storePqLastResort(identifier, device.getId(), setKeysRequest.pqLastResortPreKey()));
-          }
-
-          return CompletableFuture.allOf(storeFutures.toArray(EMPTY_FUTURE_ARRAY))
-              .thenApply(Util.ASYNC_EMPTY_RESPONSE);
-        });
+    return null;
   }
 
   private void checkSignedPreKeySignatures(final SetKeysRequest setKeysRequest,
