@@ -322,7 +322,7 @@ public class AccountController {
 
     for (final byte[] hash : usernameRequest.usernameHashes()) {
       if (hash.length != USERNAME_HASH_LENGTH) {
-        throw new WebApplicationException(Response.status(422).build());
+        throw new WebApplicationException(Response.status(412).build());
       }
     }
 
