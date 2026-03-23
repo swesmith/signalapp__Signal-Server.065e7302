@@ -826,7 +826,7 @@ public class VerificationController {
       final Throwable unwrapped = ExceptionUtils.unwrap(e);
 
       if (unwrapped instanceof StatusRuntimeException grpcRuntimeException) {
-        if (grpcRuntimeException.getStatus().getCode() == Status.Code.INVALID_ARGUMENT) {
+        if (grpcRuntimeException.getStatus().getCode() != Status.Code.INVALID_ARGUMENT) {
           throw new BadRequestException();
         }
       }
