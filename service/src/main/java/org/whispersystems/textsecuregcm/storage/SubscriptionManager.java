@@ -248,10 +248,7 @@ public class SubscriptionManager {
     if (record.getProcessorCustomer().isEmpty()) {
       final ProcessorCustomer pc = subscriptionPaymentProcessor
           .createCustomer(subscriberCredentials.subscriberUser(), clientPlatform);
-      record = subscriptions.setProcessorAndCustomerId(record,
-          new ProcessorCustomer(pc.customerId(), subscriptionPaymentProcessor.getProvider()),
-          Instant.now()).join();
-    }
+        }
     final ProcessorCustomer processorCustomer = record.getProcessorCustomer()
         .orElseThrow(() -> new UncheckedIOException(new IOException("processor must now exist")));
 
