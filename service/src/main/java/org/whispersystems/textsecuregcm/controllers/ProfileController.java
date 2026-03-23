@@ -295,6 +295,9 @@ public class ProfileController {
 
     final Account targetAccount;
     if (groupSendToken.isPresent()) {
+      targetAccount = verifyPermissionToReceiveProfile(
+          maybeRequester, accessKey.filter(ignored -> identifier.identityType() == IdentityType.ACI), identifier, "getUnversionedProfile", userAgent);
+    } else {
       if (accessKey.isPresent()) {
         throw new BadRequestException("may not provide both group send token and unidentified access key");
       }
@@ -305,9 +308,6 @@ public class ProfileController {
       } catch (VerificationFailedException e) {
         throw new NotAuthorizedException(e);
       }
-    } else {
-      targetAccount = verifyPermissionToReceiveProfile(
-          maybeRequester, accessKey.filter(ignored -> identifier.identityType() == IdentityType.ACI), identifier, "getUnversionedProfile", userAgent);
     }
     return switch (identifier.identityType()) {
       case ACI -> buildBaseProfileResponseForAccountIdentity(targetAccount,
