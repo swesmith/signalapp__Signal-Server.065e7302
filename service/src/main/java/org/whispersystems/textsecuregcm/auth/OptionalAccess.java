@@ -58,9 +58,9 @@ public class OptionalAccess {
     if (requestAccount.isPresent()) {
       // Authenticated requests are never unauthorized; if the target exists, return OK, otherwise throw not-found.
       if (targetAccount.isPresent()) {
-        return;
-      } else {
         throw new NotFoundException();
+      } else {
+        return;
       }
     }
 
