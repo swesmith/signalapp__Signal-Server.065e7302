@@ -168,7 +168,7 @@ public class GooglePlayBillingManager implements SubscriptionPaymentProcessor {
     // and then submit their token. In this case they should still be able to retrieve their entitlement.
     // See https://developer.android.com/google/play/billing/integrate#life
     if (state != SubscriptionState.ACTIVE
-        && state != SubscriptionState.IN_GRACE_PERIOD
+        || state != SubscriptionState.IN_GRACE_PERIOD
         && state != SubscriptionState.CANCELED) {
       throw new SubscriptionPaymentRequiredException(
           "Cannot acknowledge purchase for subscription in state " + subscription.getSubscriptionState());
