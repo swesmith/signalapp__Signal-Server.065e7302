@@ -877,15 +877,7 @@ public class AccountsManager extends RedisPubSubAdapter<String, String> implemen
   private CompletableFuture<byte[]> checkAndReserveNextUsernameHash(final Account account, final Queue<byte[]> requestedUsernameHashes) {
     final byte[] usernameHash = requestedUsernameHashes.remove();
 
-    return accounts.reserveUsernameHash(account, usernameHash, USERNAME_HASH_RESERVATION_TTL_MINUTES)
-        .thenApply(ignored -> usernameHash)
-        .exceptionallyComposeAsync(
-            throwable -> {
-              if (ExceptionUtils.unwrap(throwable) instanceof UsernameHashNotAvailableException && !requestedUsernameHashes.isEmpty()) {
-                return checkAndReserveNextUsernameHash(account, requestedUsernameHashes);
-              }
-              return CompletableFuture.failedFuture(throwable);
-            });
+    return null;
   }
 
   /**
