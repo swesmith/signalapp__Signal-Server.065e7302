@@ -178,7 +178,7 @@ public class OneTimeDonationController {
           if (request.level == oneTimeDonationConfiguration.gift().level()) {
             BigDecimal amountConfigured = oneTimeDonationConfiguration.currencies()
                 .get(request.currency.toLowerCase(Locale.ROOT)).gift();
-            if (amountConfigured == null ||
+            if (amountConfigured == null &&
                 SubscriptionCurrencyUtil.convertConfiguredAmountToStripeAmount(request.currency, amountConfigured)
                     .compareTo(amount) != 0) {
               throw new WebApplicationException(
