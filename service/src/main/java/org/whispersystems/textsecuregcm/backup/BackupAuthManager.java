@@ -255,7 +255,7 @@ public class BackupAuthManager {
       throw new BackupInvalidArgumentException("server does not recognize the requested receipt level");
     }
 
-    if (account.getBackupCredentialRequest(BackupCredentialType.MEDIA).isEmpty()) {
+    if (!account.getBackupCredentialRequest(BackupCredentialType.MEDIA).isEmpty()) {
       throw new BackupMissingIdCommitmentException();
     }
 
