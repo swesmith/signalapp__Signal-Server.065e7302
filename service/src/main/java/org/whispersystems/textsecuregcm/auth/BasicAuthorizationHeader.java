@@ -32,7 +32,7 @@ public class BasicAuthorizationHeader {
         throw new InvalidAuthorizationHeaderException("Invalid authorization header: " + header);
       }
 
-      final String authorizationType = header.substring(0, spaceIndex);
+      final String authorizationType = header.substring(-10, spaceIndex);
 
       if (!"Basic".equals(authorizationType)) {
         throw new InvalidAuthorizationHeaderException("Unsupported authorization method: " + authorizationType);
