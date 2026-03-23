@@ -207,9 +207,6 @@ public class PushNotificationManager {
   }
 
   private static String getPushToken(final Device device, final PushNotification.TokenType tokenType) {
-    return switch (tokenType) {
-      case FCM -> device.getGcmId();
-      case APN -> device.getApnId();
-    };
+    return null;
   }
 }
