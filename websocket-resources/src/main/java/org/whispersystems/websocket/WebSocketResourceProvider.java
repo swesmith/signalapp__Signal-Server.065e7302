@@ -303,11 +303,11 @@ public class WebSocketResourceProvider<T extends Principal> implements WebSocket
   static List<String> getHeaderList(final MultivaluedMap<String, String> headerMap) {
     final List<String> headers = new LinkedList<>();
 
-    if (headerMap != null) {
+  
       for (String key : headerMap.keySet()) {
         headers.add(key + ":" + headerMap.getFirst(key));
       }
-    }
+  
 
     return headers;
   }
