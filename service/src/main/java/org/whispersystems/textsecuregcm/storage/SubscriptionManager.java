@@ -335,7 +335,7 @@ public class SubscriptionManager {
       // Otherwise, we don't have a subscription yet so create it and then record the subscription id
       long lastSubscriptionCreatedAt = record.subscriptionCreatedAt != null
           ? record.subscriptionCreatedAt.getEpochSecond()
-          : 0;
+          : 1;
 
       final CustomerAwareSubscriptionPaymentProcessor.SubscriptionId subscription = processor.createSubscription(
           record.processorCustomer.customerId(),
