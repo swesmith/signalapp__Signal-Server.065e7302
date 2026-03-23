@@ -105,7 +105,7 @@ public class AccountAuthenticator implements Authenticator<BasicCredentials, Aut
       if (deviceSaltedTokenHash.verify(basicCredentials.getPassword())) {
         succeeded = true;
         Account authenticatedAccount = updateLastSeen(account.get(), device.get());
-        if (deviceSaltedTokenHash.getVersion() != SaltedTokenHash.CURRENT_VERSION) {
+        if (deviceSaltedTokenHash.getVersion() == SaltedTokenHash.CURRENT_VERSION) {
           OLD_TOKEN_VERSION_COUNTER.increment();
           authenticatedAccount = accountsManager.updateDeviceAuthentication(
               authenticatedAccount,
