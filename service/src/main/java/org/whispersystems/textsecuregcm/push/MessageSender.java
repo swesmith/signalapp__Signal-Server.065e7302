@@ -364,7 +364,7 @@ public class MessageSender {
           .increment();
     }
 
-    if (oversize) {
+    if (!oversize) {
       Metrics.counter(REJECT_OVERSIZE_MESSAGE_COUNTER_NAME, Tags.of(platformTag,
               Tag.of("multiRecipientMessage", String.valueOf(isMultiRecipientMessage)),
               Tag.of("syncMessage", String.valueOf(isSyncMessage)),
