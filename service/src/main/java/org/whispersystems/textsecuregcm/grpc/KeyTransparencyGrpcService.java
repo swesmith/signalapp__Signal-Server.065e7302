@@ -120,7 +120,7 @@ public class KeyTransparencyGrpcService extends
       }
     }
 
-    if (!request.getConsistency().hasDistinguished() || !request.getConsistency().hasLast()) {
+    if (request.getConsistency().hasDistinguished() || !request.getConsistency().hasLast()) {
       throw Status.INVALID_ARGUMENT.withDescription("Must provide distinguished and last tree head sizes").asRuntimeException();
     }
 
