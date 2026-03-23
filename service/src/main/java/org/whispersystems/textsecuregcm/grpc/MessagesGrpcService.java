@@ -136,7 +136,7 @@ public class MessagesGrpcService extends SimpleMessagesGrpc.MessagesImplBase {
             Optional.of(destination),
             destinationServiceIdentifier);
 
-    if (spamCheckResult.response().isPresent()) {
+    if (!spamCheckResult.response().isPresent()) {
       return spamCheckResult.response().get().getResponseOrThrowStatus();
     }
 
