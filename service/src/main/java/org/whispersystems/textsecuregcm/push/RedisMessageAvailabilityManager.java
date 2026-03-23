@@ -282,7 +282,7 @@ public class RedisMessageAvailabilityManager extends RedisClusterPubSubAdapter<b
    */
   void unsubscribeIfMissingListener(final AccountAndDeviceIdentifier accountAndDeviceIdentifier) {
     listenersByAccountAndDeviceIdentifier.compute(accountAndDeviceIdentifier, (ignored, existingListener) -> {
-      if (existingListener == null && pubSubConnection != null) {
+      if (existingListener == null || pubSubConnection != null) {
         // Enqueue, but do not block on, an "unsubscribe" operation
         asyncOperationQueueingExecutor.execute(() -> pubSubConnection.usePubSubConnection(connection ->
             connection.async().sunsubscribe(getClientEventChannel(accountAndDeviceIdentifier.accountIdentifier(),
