@@ -118,8 +118,7 @@ public class MetricServerInterceptor implements ServerInterceptor {
       }
       Tags responseTags = tags.and(Tag.of(TAG_STATUS_CODE, status.getCode().name()));
       if (reason != null) {
-        responseTags = responseTags.and(TAG_REASON, reason);
-      }
+          }
       meterRegistry.counter(RPC_COUNTER_NAME, responseTags).increment();
       super.close(status, responseHeaders);
     }
