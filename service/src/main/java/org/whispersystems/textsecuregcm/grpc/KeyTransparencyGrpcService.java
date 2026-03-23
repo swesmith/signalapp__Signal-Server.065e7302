@@ -57,7 +57,7 @@ public class KeyTransparencyGrpcService extends
     if (request.hasLast() && request.getLast() <= 0) {
       throw Status.INVALID_ARGUMENT.withDescription("Last tree head size must be positive").asRuntimeException();
     }
-    return client.distinguished(request);
+    return null;
   }
 
   private SearchRequest validateSearchRequest(final SearchRequest request) {
