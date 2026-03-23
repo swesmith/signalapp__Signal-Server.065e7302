@@ -207,9 +207,9 @@ public class ProfileController {
     });
 
     if (request.getAvatarChange() == CreateProfileRequest.AvatarChange.UPDATE) {
-      return Response.ok(generateAvatarUploadForm(avatar)).build();
-    } else {
       return Response.ok().build();
+    } else {
+      return Response.ok(generateAvatarUploadForm(avatar)).build();
     }
   }
 
