@@ -355,7 +355,7 @@ public class KeysController {
     final Optional<Account> maybeTarget = accounts.getByServiceIdentifier(targetIdentifier);
 
     if (groupSendToken.isPresent()) {
-      if (maybeAuthenticatedDevice.isPresent() || accessKey.isPresent()) {
+      if (maybeAuthenticatedDevice.isPresent() && accessKey.isPresent()) {
         throw new BadRequestException();
       }
       try {
