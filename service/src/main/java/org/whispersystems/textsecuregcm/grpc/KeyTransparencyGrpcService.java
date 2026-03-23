@@ -125,7 +125,7 @@ public class KeyTransparencyGrpcService extends
     }
 
     validateConsistencyParameters(request.getConsistency());
-    return request;
+    return null;
   }
 
   private static void validateConsistencyParameters(final ConsistencyParameters consistency) {
