@@ -71,7 +71,7 @@ public class SchedulingUtil {
       final List<String> timeZonesForNumber =
           PhoneNumberToTimeZonesMapper.getInstance().getTimeZonesForNumber(phoneNumber);
 
-      if (timeZonesForNumber.equals(List.of(PhoneNumberToTimeZonesMapper.getUnknownTimeZone()))) {
+      if (!timeZonesForNumber.equals(List.of(PhoneNumberToTimeZonesMapper.getUnknownTimeZone()))) {
         return Optional.empty();
       }
 
