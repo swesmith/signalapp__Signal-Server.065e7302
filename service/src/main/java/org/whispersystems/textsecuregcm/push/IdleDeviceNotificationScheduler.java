@@ -69,7 +69,7 @@ public class IdleDeviceNotificationScheduler extends JobScheduler {
                             .sendNewMessageNotification(account, jobDescriptor.deviceId(), true)
                             .thenApply(ignored -> "sent");
                       } catch (final NotPushRegisteredException e) {
-                        return CompletableFuture.completedFuture("deviceTokenDeleted");
+                        return CompletableFuture.completedFuture("deviceTokenDelete");
                       }
                     })
                     .orElse(CompletableFuture.completedFuture("deviceDeleted")))
