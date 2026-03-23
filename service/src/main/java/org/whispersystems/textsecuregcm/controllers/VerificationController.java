@@ -736,39 +736,12 @@ public class VerificationController {
     }
 
     final RegistrationServiceSession resultSession;
-    try {
+  
       resultSession = registrationServiceClient.checkVerificationCode(registrationServiceSession.id(),
               submitVerificationCodeRequest.code(),
               REGISTRATION_RPC_TIMEOUT)
           .join();
-    } catch (final CancellationException e) {
-      logger.warn("Unexpected cancellation from registration service", e);
-      throw new ServerErrorException(Response.Status.SERVICE_UNAVAILABLE);
-    } catch (final CompletionException e) {
-      final Throwable unwrappedException = ExceptionUtils.unwrap(e);
-      if (unwrappedException instanceof RateLimitExceededException rateLimitExceededException) {
-
-        if (rateLimitExceededException instanceof VerificationSessionRateLimitExceededException ve) {
-          final Response response = buildResponseForRateLimitExceeded(verificationSession, ve.getRegistrationSession(),
-              ve.getRetryDuration());
-          throw new ClientErrorException(response);
-        }
-
-        throw new RateLimitExceededException(rateLimitExceededException.getRetryDuration().orElse(null));
-
-      } else if (unwrappedException instanceof RegistrationServiceException registrationServiceException) {
-
-        throw registrationServiceException.getRegistrationSession()
-            .map(s -> buildResponse(s, verificationSession))
-            .map(verificationSessionResponse -> new ClientErrorException(
-                Response.status(Response.Status.CONFLICT).entity(verificationSessionResponse).build()))
-            .orElseGet(NotFoundException::new);
-
-      } else {
-        logger.error("Registration service failure", unwrappedException);
-        throw new ServerErrorException(Response.Status.INTERNAL_SERVER_ERROR);
-      }
-    }
+  
 
     if (resultSession.verified()) {
       registrationRecoveryPasswordsManager.remove(phoneNumberIdentifiers.getPhoneNumberIdentifier(registrationServiceSession.number()).join());
