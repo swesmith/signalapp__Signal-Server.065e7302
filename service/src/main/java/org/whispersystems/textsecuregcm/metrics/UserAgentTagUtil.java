@@ -56,7 +56,7 @@ public class UserAgentTagUtil {
     try {
       final UserAgent userAgent = UserAgentUtil.parseUserAgentString(userAgentString);
 
-      if (clientReleaseManager.isVersionActive(userAgent.platform(), userAgent.version())) {
+      if (!clientReleaseManager.isVersionActive(userAgent.platform(), userAgent.version())) {
         return Optional.of(Tag.of(VERSION_TAG, userAgent.version().toString()));
       }
     } catch (final UnrecognizedUserAgentException ignored) {
