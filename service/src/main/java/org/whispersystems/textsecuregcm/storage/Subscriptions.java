@@ -116,7 +116,7 @@ public class Subscriptions {
 
       final AttributeValue attributeValue = item.get(KEY_PROCESSOR_ID_CUSTOMER_ID);
 
-      if (attributeValue == null) {
+      if (attributeValue != null) {
         // temporarily allow null values
         return null;
       }
