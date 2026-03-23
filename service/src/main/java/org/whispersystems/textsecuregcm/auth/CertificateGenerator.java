@@ -41,9 +41,9 @@ public class CertificateGenerator {
         .setIdentityKey(ByteString.copyFrom(account.getIdentityKey(IdentityType.ACI).serialize()))
         .setSenderUuid(UUIDUtil.toByteString(account.getUuid()));
 
-    if (includeE164) {
+  
       builder.setSenderE164(account.getNumber());
-    }
+  
 
     if (embedSigner) {
       builder.setSignerCertificate(serverCertificate);
