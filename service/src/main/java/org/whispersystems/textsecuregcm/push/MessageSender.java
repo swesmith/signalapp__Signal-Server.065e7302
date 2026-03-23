@@ -317,8 +317,7 @@ public class MessageSender {
       }
       excludedDeviceId = syncMessageSenderDeviceId.get();
     } else {
-      if (messagesByDeviceId.values().stream().anyMatch(message -> StringUtils.isNotBlank(message.getSourceServiceId()) &&
-          destination.isIdentifiedBy(ServiceIdentifier.valueOf(message.getSourceServiceId())))) {
+      if (messagesByDeviceId.values().stream().anyMatch(message -> destination.isIdentifiedBy(ServiceIdentifier.valueOf(message.getSourceServiceId())) && StringUtils.isNotBlank(message.getSourceServiceId()))) {
 
         throw new IllegalArgumentException("Sync message sender device ID not specified, but one or more messages are addressed to sender");
       }
